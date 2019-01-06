@@ -12,7 +12,7 @@ iex(3)>
 
 # Pipe operator
 
-In Section 2 Lecture 22 the combines function calls together by introducing the pipe operator.
+In Section 2 Lecture 22 function calls are combined together by introducing the pipe operator.
 
 My initial attempt at combining function calls looked like this:
 
