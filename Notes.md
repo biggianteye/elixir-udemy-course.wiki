@@ -49,3 +49,22 @@ create_deck()
 ```
 
 The compiler does not complain about either version, so clearly the module name is not needed (at least within the scope of the module itself). How does elixir handle scoping and name resolution? Why doesn't the compiler complain about the redundant module name?
+
+# The pipe character
+
+This seems to have multiple purposes. Two that I have seen so far are:
+
+* Partial pattern matching
+
+```erlang
+[a, b, c | _] = foo # Where foo contains more than three items and we only care about the first three
+```
+
+* Updating maps and structs
+
+```erlang
+%{foo | bar: true, baz: false}
+%Identicon.Image{image | colour: {r, g, b}}
+```
+
+Does it have any other purposes? How does it differ to the "pipe operator" (ie. `|>`) mentioned earlier?
