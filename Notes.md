@@ -16,13 +16,13 @@ In Section 2 Lecture 22 function calls are combined together by introducing the 
 
 My initial attempt at combining function calls looked like this:
 
-```erlang
+```elixir
 deal(shuffle(create_deck()), hand_size)
 ```
 
 This is functionally equivalent to the piped version:
 
-```erlang
+```elixir
 create_deck()
 |> shuffle()
 |> deal(hand_size)
@@ -34,7 +34,7 @@ It's unclear at this point why the piped version should be used rather than the 
 
 In Section 2 Lecture 22, a function calls other functions in the module. They are done in this way with the module name explicitly given:
 
-```erlang
+```elixir
 Cards.create_deck
 |> Cards.shuffle
 |> Cards.deal(hand_size)
@@ -42,7 +42,7 @@ Cards.create_deck
 
 The following version without the module name also works:
 
-```erlang
+```elixir
 create_deck()
 |> shuffle()
 |> deal(hand_size)
@@ -56,13 +56,14 @@ This seems to have multiple purposes. Two that I have seen so far are:
 
 * Partial pattern matching
 
-```erlang
-[a, b, c | _] = foo # Where foo contains more than three items and we only care about the first three
+```elixir
+# Where foo contains more than three items and we only care about the first three
+[a, b, c | _] = foo
 ```
 
 * Updating maps and structs
 
-```erlang
+```elixir
 %{foo | bar: true, baz: false}
 %Identicon.Image{image | colour: {r, g, b}}
 ```
